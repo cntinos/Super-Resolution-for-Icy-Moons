@@ -11,9 +11,11 @@ Version: 1.0
 # radiometric constants
 c = 2.998 * 10 ** 8  # speed of light in m/s
 h = 6.626 * 10 ** (-34)  # Planck's constant in Js
-alpha = 0.035  # IR telescope aperture in m^2 !!! different from report
+alpha = 0.035  # IR telescope aperture in m^2 !!! different from report IT SHOULD BE 0.00961 m^2
 omega = 2.5 * 10 ** (-7)  # FOV solid angle subtended in srad
 distance = 9.5475  # mean Sun - Saturn distance in au
+gain = 300  # VIMS gain in DN^-1
+read_noise = 1  # VIMS read noise in DN
 
 # set the time correction for the instrument's clock
 BBLS_timecorrection = 1.01725

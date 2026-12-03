@@ -19,7 +19,7 @@ import numpy as np
 from scipy.interpolate import interp1d
 from tqdm import tqdm
 import pandas as pd
-from constants import c, h, alpha, omega, distance
+from constants import c, h, alpha, omega, distance, gain, read_noise
 
 
 def radiometric_error_vims(df_bns, df_raw, cube_name_all, output_name_sigma):
@@ -66,10 +66,6 @@ def radiometric_error_vims(df_bns, df_raw, cube_name_all, output_name_sigma):
 
     df_mean_bns = pd.DataFrame({'cube': cube_name_all})
     df_mean_bns[columns] = bns_mean_array
-
-    # calculate radiometric noise of VIMS
-    gain = 300  # VIMS gain in DN^-1
-    read_noise = 1  # in DN
 
     # read VIMS standard wavelength and Full Width Half Maximum (FWHM) for each channel [Clarke et al., 2018]
     with open('_shared_files_and_code/VIMS_IR_FWHM.txt') as f:
@@ -129,7 +125,7 @@ def radiometric_error_vims(df_bns, df_raw, cube_name_all, output_name_sigma):
 
             # standard deviation of I/F
             sigma = total_noise * (transfer_fun[band_id-97]/exposure) * (h*c/(wavelength_all[band_id-97]*10**(-6))) * \
-                    (1/(alpha*omega*fwhm_all[band_id-97])) * (1/(sun_flux_inter[band_id-97]/(np.pi*distance**2)))  # !!! check devide by distance
+                    (1/(alpha*omega*fwhm_all[band_id-97])) * (1/(sun_flux_inter[band_id-97]/(np.pi*distance**2)))  # !!! check devide by distance !! distance needs to be updated to dynamic
 
             sigma_all.append(sigma)
 
